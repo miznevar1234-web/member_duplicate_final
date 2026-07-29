@@ -1,0 +1,716 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F2EE;--surface:#EDE9E3;--card:#FAF8F5;
+  --border:#D6CFC6;--border2:#C4BBB0;
+  --text:#3A3530;--muted:#7A7168;--hint:#A89F96;--ink:#2C2825;
+  --sage:#7D9A8B;--sage-bg:#E8EFEC;
+  --rose:#B07A7A;--rose-bg:#F0E6E6;
+  --amber:#A08060;--amber-bg:#EDE5D8;
+  --blue:#6E87A0;--blue-bg:#E3EAF0;
+  --lav:#8E85A8;--lav-bg:#EAE8F0;
+}
+body{background:var(--bg);font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--text)}
+.page{display:none;animation:fi .3s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* login */
+.login-wrap{min-height:480px;display:flex;align-items:center;justify-content:center;padding:3rem 0}
+.login-box{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2.5rem 2rem;margin:0 auto}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
+.login-logo-icon{width:40px;height:40px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--card);font-size:20px}
+.login-logo-text{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.login-logo-sub{font-size:12px;font-weight:600;color:var(--hint);margin-top:1px}
+.login-title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.login-desc{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:1.75rem;line-height:1.5}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.field input{height:44px;padding:0 14px;font-size:15px;font-weight:600;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+.field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.field input::placeholder{color:var(--hint);font-weight:500}
+.field-icon{position:relative}
+.field-icon input{padding-right:42px}
+.field-icon .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--hint);font-size:18px;background:none;border:none;padding:0;display:flex}
+.field-icon .eye:hover{color:var(--muted)}
+.domain-row{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.domain-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.domain-input{flex:1;height:36px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink)}
+.domain-input:focus{outline:none;border-color:var(--blue)}
+.btn-login{width:100%;height:46px;background:var(--ink);color:var(--card);border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+.btn-login:hover{opacity:.88}
+.btn-login:active{transform:scale(.98)}
+.btn-login:disabled{opacity:.35;cursor:not-allowed}
+.login-err{font-size:13px;font-weight:700;color:var(--rose);margin-top:12px;display:none;padding:10px 14px;background:var(--rose-bg);border-radius:8px;border:1px solid #DDB0B0}
+.login-hint{font-size:12px;font-weight:600;color:var(--hint);margin-top:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px}
+.spinner-sm{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* main */
+.main-wrap{padding:2rem 0}
+.top{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.top-left h1{font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.top-left p{font-size:13px;font-weight:600;color:var(--muted)}
+.user-chip{display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--card);border:1px solid var(--border);border-radius:20px}
+.user-avatar{width:26px;height:26px;background:var(--sage-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--sage)}
+.user-name{font-size:13px;font-weight:700;color:var(--text)}
+.logout-btn{font-size:12px;font-weight:700;color:var(--hint);background:none;border:none;cursor:pointer;padding:0;margin-left:4px}
+.logout-btn:hover{color:var(--rose)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.card-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--hint);margin-bottom:16px;text-transform:uppercase}
+.fetch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{height:42px;padding:0 20px;border-radius:10px;border:1px solid var(--border);font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);background:var(--card);transition:all .15s}
+.btn:hover{border-color:var(--border2);background:var(--surface);color:var(--text)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--ink);color:var(--card);border-color:transparent}
+.btn-main:hover{opacity:.88;color:var(--card)}
+.btn-main:disabled{opacity:.35;cursor:not-allowed}
+.steps{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.step{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.step:last-of-type{border-bottom:none}
+.snum{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--hint);flex-shrink:0}
+.snum.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.snum.done{background:var(--sage);color:#fff;border-color:var(--sage)}
+.snum.error{background:var(--rose);color:#fff;border-color:var(--rose)}
+.stxt{font-size:14px;font-weight:700;color:var(--muted);flex:1}
+.stxt.active{color:var(--ink)}
+.sval{font-size:12px;font-weight:600;color:var(--hint);font-family:var(--font-mono)}
+.spinner2{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.prog-bar{height:3px;background:var(--surface);border-radius:3px;margin-top:14px;overflow:hidden}
+.prog-fill{height:100%;background:var(--sage);border-radius:3px;transition:width .4s}
+.fetch-err{font-size:13px;font-weight:700;color:var(--rose);margin-top:10px;display:none}
+.debug-box{font-size:11px;font-family:var(--font-mono);font-weight:600;padding:8px 12px;background:var(--surface);border-radius:8px;color:var(--hint);margin-top:8px;word-break:break-all;border:1px solid var(--border);display:none;max-height:220px;overflow-y:auto}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px}
+.rule-item{display:flex;align-items:flex-start;gap:8px;padding:11px 13px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .12s;background:var(--card)}
+.rule-item:hover{border-color:var(--border2);background:var(--surface)}
+.rule-item.on{border-color:var(--blue);background:var(--blue-bg)}
+.rule-item input[type=checkbox]{margin-top:2px;accent-color:var(--blue);flex-shrink:0}
+.rule-lbl{font-size:13px;font-weight:700;color:var(--text);line-height:1.45}
+.rbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:5px;letter-spacing:.04em}
+.rb-high{background:var(--rose-bg);color:var(--rose)}
+.rb-med{background:var(--amber-bg);color:var(--amber)}
+.rb-low{background:var(--sage-bg);color:var(--sage)}
+.rb-ref{background:var(--lav-bg);color:var(--lav)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.mlabel{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--hint);margin-bottom:6px;text-transform:uppercase}
+.mval{font-size:28px;font-weight:700;color:var(--ink)}
+.mval.red{color:var(--rose)}.mval.amb{color:var(--amber)}.mval.blu{color:var(--blue)}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:5px 16px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--border);color:var(--muted);background:var(--card);transition:all .12s}
+.tab:hover{border-color:var(--border2);color:var(--text)}
+.tab.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.res-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.rgroup{border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.rg-hdr{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;background:var(--card);transition:background .12s}
+.rg-hdr:hover{background:var(--surface)}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.s-high{background:var(--rose)}.s-med{background:var(--amber)}.s-low{background:var(--sage)}.s-ref{background:var(--lav)}
+.rg-title{font-size:14px;font-weight:700;color:var(--ink);flex:1}
+.rg-cnt{font-size:12px;font-weight:600;color:var(--muted)}
+.chev{font-size:14px;color:var(--hint);transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.rg-body{border-top:1px solid var(--border);overflow-x:auto}
+.mt{width:100%;border-collapse:collapse;table-layout:fixed}
+.mt th{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding:9px 14px;text-align:left;background:var(--surface);border-bottom:1px solid var(--border)}
+.mt td{font-size:14px;font-weight:600;padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt td.wrap{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word}
+.mt tr:last-child td{border-bottom:none}
+.mt tr:hover td{background:var(--surface)}
+.mtag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block;margin-right:3px;letter-spacing:.04em}
+.t-n{background:var(--blue-bg);color:var(--blue)}.t-b{background:var(--amber-bg);color:var(--amber)}.t-e{background:var(--rose-bg);color:var(--rose)}.t-r{background:var(--lav-bg);color:var(--lav)}
+.empty{text-align:center;padding:2.5rem;font-size:14px;font-weight:600;color:var(--hint)}
+</style>
+
+<!-- LOGIN -->
+<div class="page active" id="pageLogin">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="login-logo-icon"><i class="ti ti-users-group" aria-hidden="true"></i></div>
+        <div>
+          <div class="login-logo-text">Cosmos CLUB會員重複檢測</div>
+          <div class="login-logo-sub">Member Duplicate Detector</div>
+        </div>
+      </div>
+      <div class="login-title">登入後台</div>
+      <div class="login-desc">輸入後台帳號密碼，系統將自動取得 Token 並連線至會員 API</div>
+      <div class="field">
+        <label>帳號 (Userid)</label>
+        <input type="text" id="loginUser" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div class="field">
+        <label>密碼</label>
+        <div class="field-icon">
+          <input type="password" id="loginPw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/>
+          <button class="eye" onclick="togglePw()" aria-label="顯示或隱藏密碼"><i class="ti ti-eye" id="eyeIcon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="domain-row">
+        <span class="domain-label">API 網域</span>
+        <input class="domain-input" type="text" id="loginDomain" value="cosmosapi-member.tw-cosmos.com"/>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="doLogin()">
+        <span id="loginBtnContent" style="display:flex;align-items:center;gap:8px"><i class="ti ti-lock" aria-hidden="true"></i>登入並開始檢測</span>
+      </button>
+      <div class="login-err" id="loginErr"></div>
+      <div class="login-hint"><i class="ti ti-shield-lock" aria-hidden="true"></i>密碼在瀏覽器內 SHA-256 加密，不傳給第三方</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page" id="pageMain">
+  <div class="main-wrap">
+    <div class="top">
+      <div class="top-left">
+        <h1><i class="ti ti-users-group" aria-hidden="true" style="font-size:20px;color:var(--sage)"></i>會員重複檢測</h1>
+        <p>已連線 · 分頁拉取所有會員 · 多條件重複比對</p>
+      </div>
+      <div class="user-chip">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-name" id="userNameDisplay">—</div>
+        <button class="logout-btn" onclick="doLogout()" title="登出"><i class="ti ti-logout" aria-hidden="true"></i></button>
+      </div>
+    </div>
+
+    <div class="card" id="filterCard">
+      <div class="card-label">篩選條件</div>
+      <div style="display:flex;flex-wrap:wrap;gap:28px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">加入日期區間</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <input type="date" id="filterDateStart" class="domain-input" style="width:150px;height:36px" onchange="onFilterChange()"/>
+            <span style="color:var(--hint);font-size:12px">至</span>
+            <input type="date" id="filterDateEnd" class="domain-input" style="width:150px;height:36px" onchange="onFilterChange()"/>
+            <button class="btn" style="height:36px;padding:0 12px;font-size:12px" onclick="clearDateFilter()"><i class="ti ti-x" aria-hidden="true"></i>清除</button>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--hint);margin-top:6px">先設定日期區間，再按下方「開始抓取並檢測」，可只向 API 拉取範圍內的資料（加速抓取）</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">帳號狀態（抓取後於本機篩選）</div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer"><input type="checkbox" id="fsNormal" checked onchange="onFilterChange()"/>正常 <span id="cntNormal" style="color:var(--hint);font-weight:600"></span></label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer"><input type="checkbox" id="fsSuspended" checked onchange="onFilterChange()"/>停權 <span id="cntSuspended" style="color:var(--hint);font-weight:600"></span></label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer"><input type="checkbox" id="fsInvalid" checked onchange="onFilterChange()"/>無效 <span id="cntInvalid" style="color:var(--hint);font-weight:600"></span></label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer"><input type="checkbox" id="fsOther" checked onchange="onFilterChange()"/>其他/未分類 <span id="cntOther" style="color:var(--hint);font-weight:600"></span></label>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--hint);margin-top:14px" id="filterSummary">共 0 筆</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">資料拉取</div>
+      <div class="fetch-row">
+        <button class="btn btn-main" id="fetchBtn" onclick="fetchMembers()"><i class="ti ti-player-play" aria-hidden="true"></i>開始抓取並檢測</button>
+        <button class="btn" onclick="loadMock()"><i class="ti ti-test-pipe" aria-hidden="true"></i>測試資料</button>
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">會員後台編輯網址範本（選填，設定後結果表格會顯示「編輯」連結）</div>
+        <input type="text" id="editUrlTemplate" class="domain-input" style="width:100%;max-width:560px" value="https://cosmosbackend.tw-cosmos.com/member-management/formal-members/{mid}" placeholder="例如 https://your-admin.example.com/member/edit?cardId={cardId}" oninput="saveEditUrlTemplate()"/>
+        <div style="font-size:11px;font-weight:600;color:var(--hint);margin-top:5px">可用 {cardId} 或 {mid} 當作佔位符，會自動代換成該筆會員的值</div>
+      </div>
+      <div class="steps" id="stepsWrap" style="display:none">
+        <div class="step"><div class="snum" id="sn1">1</div><div class="stxt" id="st1">拉取全部會員名單</div><div class="sval" id="sv1"></div><div id="sp1" style="display:none" class="spinner2"></div></div>
+        <div class="step"><div class="snum" id="sn2">2</div><div class="stxt" id="st2">重複比對分析</div><div class="sval" id="sv2"></div><div id="sp2" style="display:none" class="spinner2"></div></div>
+      </div>
+      <div class="prog-bar" id="progBar" style="display:none"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+      <div class="fetch-err" id="fetchErr"></div>
+      <div class="debug-box" id="debugBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">比對規則</div>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </div>
+
+    <div id="resultSection" style="display:none">
+      <div class="metrics" id="metricsGrid"></div>
+      <div class="card">
+        <div class="res-hdr">
+          <div class="tabs" id="filterTabs"></div>
+          <button class="btn" onclick="exportCSV()" style="font-size:13px"><i class="ti ti-file-export" aria-hidden="true"></i>匯出 CSV</button>
+        </div>
+        <div id="resultsContainer"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentToken='',currentUser='',currentDomain='';
+let members=[],allMembers=[],results=[],filter='all';
+
+const RULES=[
+  {id:'r1',label:'相同姓名 + 相同生日 + 相同 Email',sev:'high',bt:'高風險',bc:'rb-high',keys:['name','birthday','email']},
+  {id:'r2',label:'相同姓名 + 相同生日（Email 不同）',sev:'high',bt:'高風險',bc:'rb-high',keys:['name','birthday']},
+  {id:'r3',label:'相同姓名 + 相同 Email（生日不同）',sev:'high',bt:'高風險',bc:'rb-high',keys:['name','email']},
+  {id:'r4',label:'不同姓名 + 相同生日 + 相同 Email',sev:'med',bt:'中風險',bc:'rb-med',keys:['birthday','email']},
+  {id:'r5',label:'相同 Email（姓名與生日皆不同）',sev:'med',bt:'中風險',bc:'rb-med',keys:['email']},
+  {id:'r6',label:'相同姓名（僅姓名相同）',sev:'low',bt:'低風險',bc:'rb-low',keys:['name']},
+  {id:'r7',label:'推薦人即本人（編號相符）',sev:'ref',bt:'推薦異常',bc:'rb-ref',keys:['self_ref']},
+  {id:'r8',label:'推薦人與本人姓名相同',sev:'ref',bt:'推薦異常',bc:'rb-ref',keys:['ref_name']},
+  {id:'r9',label:'推薦人與本人 Email 相同',sev:'ref',bt:'推薦異常',bc:'rb-ref',keys:['ref_email']},
+  {id:'r10',label:'推薦人與本人生日相同',sev:'ref',bt:'推薦異常',bc:'rb-ref',keys:['ref_birthday']},
+];
+const on=new Set(RULES.map(r=>r.id));
+
+function saveEditUrlTemplate(){
+  try{localStorage.setItem('memberEditUrlTemplate',document.getElementById('editUrlTemplate').value);}catch(e){}
+}
+function loadEditUrlTemplate(){
+  try{
+    const v=localStorage.getItem('memberEditUrlTemplate');
+    if(v)document.getElementById('editUrlTemplate').value=v; // 沒存過就保留 HTML 內建的預設值
+  }catch(e){}
+}
+function buildEditUrl(m){
+  const el=document.getElementById('editUrlTemplate');
+  const tpl=el?el.value.trim():'';
+  if(!tpl)return '';
+  return tpl.replace(/\{cardId\}/g,encodeURIComponent(m.cardID||'')).replace(/\{mid\}/g,encodeURIComponent(m.dI||''));
+}
+loadEditUrlTemplate();
+
+// 帳號狀態正規化：把各種可能的原始值歸類成 正常/停權/無效/其他
+function normStatus(raw){
+  const s=String(raw==null?'':raw).trim();
+  if(!s)return 'other';
+  const low=s.toLowerCase();
+  const susWords=['停權','凍結','stop','suspend','freeze','banned','ban','block','disable'];
+  const invWords=['無效','作廢','invalid','void','cancel','取消','解除'];
+  const nrmWords=['正常','有效','啟用','normal','active','enable','ok'];
+  if(susWords.some(w=>low.includes(w.toLowerCase())))return 'suspended';
+  if(invWords.some(w=>low.includes(w.toLowerCase())))return 'invalid';
+  if(nrmWords.some(w=>low.includes(w.toLowerCase())))return 'normal';
+  if(/^\d+$/.test(s)){ // 常見數字代碼猜測，如與實際 API 不符可再調整
+    if(s==='0')return 'normal';
+    if(s==='1')return 'suspended';
+    if(s==='2')return 'invalid';
+  }
+  return 'other';
+}
+
+// unix 秒數時間戳 -> YYYYMMDD
+function toYMD(ts){
+  const d=new Date(ts*1000);
+  if(isNaN(d.getTime()))return '';
+  const y=d.getFullYear(),mo=String(d.getMonth()+1).padStart(2,'0'),da=String(d.getDate()).padStart(2,'0');
+  return ''+y+mo+da;
+}
+
+// 從 API 回傳的 raw 物件萃取欄位（支援你們的欄位名稱）
+function extractMember(m){
+  const id   = String(m.mid || m['會員編號'] || m.member_id || m.id || '').trim();
+  const name = m.Name || m['會員姓名'] || m.name || m.full_name || '';
+  const email= m.Email || m['Email'] || m.email || '';
+  const bday = m.Birthday || m['生日'] || m.birthday || m.birth_date || '';
+  // 推薦人：recommCardID 是推薦人的 CardID，我們用來做對應
+  const ref  = String(m.recommCardID || m['推薦會員'] || m.referrer || m.referral || '').trim();
+  const cardID = String(m.CardID || '').trim();
+  const n=s=>(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+  const nd=s=>(s||'').replace(/[^0-9\-\/]/g,'').replace(/[\-\/]/g,'').slice(0,8);
+
+  // 加入日期：優先用 CreateTime（unix 秒數），沒有就用 createTimeFmt，都沒有再嘗試其他常見欄位名
+  const createTimeFmt = m.createTimeFmt || '';
+  let regDate='';
+  if(m.CreateTime!=null && m.CreateTime!==''){
+    const ts=Number(m.CreateTime);
+    if(!isNaN(ts)&&ts>0)regDate=toYMD(ts);
+  }
+  if(!regDate && createTimeFmt)regDate=nd(createTimeFmt);
+  if(!regDate){
+    const regRaw = m.RegDate || m['加入日期'] || m['入會日期'] || m.regDate || m.register_date || m.CreateDate || m.createDate || m.JoinDate || m.join_date || '';
+    regDate=nd(regRaw);
+  }
+  const dReg = createTimeFmt ? createTimeFmt.slice(0,10) : (regDate?regDate.replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3'):'');
+
+  // 帳號狀態：優先用 CardStatusName（中文說明），沒有再用 CardStatus（代碼），都沒有再嘗試其他欄位名
+  const statusText = m.CardStatusName || (m.CardStatus!=null?String(m.CardStatus):'') || m.Status || m['帳號狀態'] || m.status || m.account_status || m.memberStatus || m.State || '';
+  const statusCat = normStatus(statusText);
+
+  return{
+    id, cardID,
+    name:n(name), email:n(email), bday:nd(bday), ref,
+    regDate, statusRaw:String(statusText||''), statusCat,
+    dN:name, dE:email, dB:bday, dI:id, dR:ref,
+    dReg, dStatus:String(m.CardStatusName||statusText||'')||'—'
+  };
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function togglePw(){
+  const inp=document.getElementById('loginPw'),ic=document.getElementById('eyeIcon');
+  inp.type=inp.type==='password'?'text':'password';
+  ic.className=inp.type==='password'?'ti ti-eye':'ti ti-eye-off';
+}
+async function sha256(s){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+async function doLogin(){
+  const uid=document.getElementById('loginUser').value.trim();
+  const pw=document.getElementById('loginPw').value;
+  const domain=document.getElementById('loginDomain').value.trim();
+  const errEl=document.getElementById('loginErr');
+  const btn=document.getElementById('loginBtn');
+  const bc=document.getElementById('loginBtnContent');
+  if(!uid||!pw){errEl.style.display='block';errEl.textContent='⚠ 請填入帳號與密碼';return;}
+  errEl.style.display='none';
+  btn.disabled=true;
+  bc.innerHTML='<div class="spinner-sm"></div>登入中…';
+  try{
+    const h=await sha256(pw);
+    const r=await fetch(`https://${domain}/v1/api/b/token?userid=${encodeURIComponent(uid)}&password=${encodeURIComponent(h)}`,{headers:{Accept:'application/json'}});
+    if(!r.ok){let b='';try{b=await r.text();}catch(e){}throw new Error(`HTTP ${r.status}${b?' — '+b.slice(0,80):''}`);}
+    const j=await r.json();
+    const token=j.accessToken||j.token||j.access_token||(j.data&&(j.data.accessToken||j.data.token||j.data.access_token))||'';
+    if(!token)throw new Error('找不到 token，回傳：'+JSON.stringify(j).slice(0,120));
+    currentToken=token; currentUser=uid; currentDomain=domain;
+    document.getElementById('userAvatar').textContent=uid.slice(0,1).toUpperCase();
+    document.getElementById('userNameDisplay').textContent=uid;
+    renderRules();
+    showPage('pageMain');
+  }catch(e){
+    errEl.style.display='block';
+    errEl.textContent='⚠ 登入失敗：'+e.message;
+  }finally{
+    btn.disabled=false;
+    bc.innerHTML='<i class="ti ti-lock" aria-hidden="true"></i>登入並開始檢測';
+  }
+}
+
+function doLogout(){
+  currentToken='';currentUser='';currentDomain='';
+  members=[];allMembers=[];results=[];filter='all';
+  document.getElementById('loginPw').value='';
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('resultSection').style.display='none';
+  document.getElementById('stepsWrap').style.display='none';
+  document.getElementById('progBar').style.display='none';
+  document.getElementById('fetchErr').style.display='none';
+  document.getElementById('debugBox').style.display='none';
+  document.getElementById('filterCard').style.display='none';
+  document.getElementById('filterDateStart').value='';
+  document.getElementById('filterDateEnd').value='';
+  showPage('pageLogin');
+}
+
+function renderRules(){
+  document.getElementById('rulesGrid').innerHTML=RULES.map(r=>`
+    <div class="rule-item ${on.has(r.id)?'on':''}" onclick="toggleR('${r.id}',this)">
+      <input type="checkbox" ${on.has(r.id)?'checked':''} onclick="event.stopPropagation();toggleR('${r.id}',this.closest('.rule-item'))"/>
+      <div><div class="rule-lbl">${r.label}</div><span class="rbadge ${r.bc}">${r.bt}</span></div>
+    </div>`).join('');
+}
+function toggleR(id,el){
+  on.has(id)?on.delete(id):on.add(id);
+  el.classList.toggle('on',on.has(id));
+  el.querySelector('input').checked=on.has(id);
+  if(members.length)detect();
+}
+function stepSet(n,state,v=''){
+  const num=document.getElementById('sn'+n),txt=document.getElementById('st'+n),sp=document.getElementById('sp'+n);
+  document.getElementById('sv'+n).textContent=v;
+  num.className='snum';sp.style.display='none';txt.classList.remove('active');
+  if(state==='active'){num.classList.add('active');txt.classList.add('active');sp.style.display='flex';}
+  else if(state==='done')num.classList.add('done');
+  else if(state==='error')num.classList.add('error');
+}
+const setP=p=>document.getElementById('prog').style.width=p+'%';
+function showFetchErr(msg){const e=document.getElementById('fetchErr');e.style.display=msg?'block':'none';e.textContent=msg?'⚠ '+msg:'';}
+
+async function fetchMembers(){
+  document.getElementById('stepsWrap').style.display='';
+  document.getElementById('progBar').style.display='';
+  document.getElementById('fetchBtn').disabled=true;
+  document.getElementById('resultSection').style.display='none';
+  document.getElementById('debugBox').style.display='none';
+  showFetchErr('');members=[];
+  stepSet(1,'active');stepSet(2,'idle');setP(5);
+
+  // 把日期區間轉成 API 要的 beginTime/endTime（unix 秒數，結束日含當天，故取隔天 00:00 為 endTime）
+  const startVal=document.getElementById('filterDateStart').value;
+  const endVal=document.getElementById('filterDateEnd').value;
+  let qsExtra='';
+  if(startVal){
+    const beginTime=Math.floor(new Date(startVal+'T00:00:00').getTime()/1000);
+    qsExtra+='&beginTime='+beginTime;
+  }
+  if(endVal){
+    const endTime=Math.floor(new Date(endVal+'T00:00:00').getTime()/1000)+86400;
+    qsExtra+='&endTime='+endTime;
+  }
+
+  try{
+    let page=1,more=true,sampleRaw=null;
+    while(more&&page<=500){
+      const r=await fetch(`https://${currentDomain}/v1/api/b/member/list/v2?limit=50&page=${page}${qsExtra}`,
+        {headers:{Authorization:'Bearer '+currentToken,Accept:'application/json'}});
+      if(!r.ok)throw new Error(`HTTP ${r.status}`);
+      const j=await r.json();
+
+      // 支援多種回傳格式：純陣列 / {data:[]} / {list:[]} / {result:{list:[]}} 等
+      let rows=[];
+      if(Array.isArray(j)) rows=j;
+      else if(Array.isArray(j.data)) rows=j.data;
+      else if(Array.isArray(j.list)) rows=j.list;
+      else if(Array.isArray(j.members)) rows=j.members;
+      else if(Array.isArray(j.result)) rows=j.result;
+      else if(j.result&&Array.isArray(j.result.list)) rows=j.result.list;
+      else if(j.data&&Array.isArray(j.data.list)) rows=j.data.list;
+
+      // 如果第一頁還是空，把結構印出來幫 debug
+      if(page===1&&rows.length===0){
+        const db=document.getElementById('debugBox');
+        db.style.display='';
+        db.textContent='API 回傳結構：'+JSON.stringify(j).slice(0,300);
+        throw new Error('第一頁回傳為空，已顯示原始結構供確認');
+      }
+      if(page===1&&rows.length>0&&!sampleRaw)sampleRaw=rows[0];
+      if(!rows.length){more=false;break;}
+      members=members.concat(rows.map(extractMember));
+      stepSet(1,'active',members.length+' 筆');
+      setP(Math.min(75,5+(page/200)*70));
+      if(rows.length<50)more=false;
+      page++;
+    }
+    if(!members.length)throw new Error('無法取得任何會員資料');
+    // 去除因分頁重疊可能造成的同一位會員重複計入（同一 mid 只保留第一筆）
+    const dedupMap=new Map();
+    members.forEach(m=>{if(!dedupMap.has(m.id))dedupMap.set(m.id,m);});
+    const dupRemoved=members.length-dedupMap.size;
+    members=Array.from(dedupMap.values());
+    stepSet(1,'done','共 '+members.length+' 筆'+(dupRemoved?`（已去除 ${dupRemoved} 筆分頁重疊）`:''));setP(82);
+    if(sampleRaw){
+      const db=document.getElementById('debugBox');
+      db.style.display='';
+      db.textContent='清單 API 原始資料範例（供欄位比對，可截圖給我）：'+JSON.stringify(sampleRaw);
+    }
+  }catch(e){stepSet(1,'error');showFetchErr(e.message);document.getElementById('fetchBtn').disabled=false;return;}
+
+  allMembers=members.slice();
+  document.getElementById('filterCard').style.display='';
+  refreshFilterUI();
+  applyFilters();
+
+  stepSet(2,'active');
+  await new Promise(r=>setTimeout(r,60));
+  detect();
+  const tot=results.reduce((a,r)=>a+r.groups.length,0);
+  stepSet(2,'done','發現 '+tot+' 組');setP(100);
+  document.getElementById('fetchBtn').disabled=false;
+}
+
+function loadMock(){
+  const raw=[
+    {id:'M001',cardID:'2026001',name:'王小明',email:'wang@test.com',bday:'19900101',ref:'2026002',dN:'王小明',dE:'wang@test.com',dB:'1990-01-01',dI:'M001',dR:'2026002',regDate:'20250115',statusRaw:'正常'},
+    {id:'M002',cardID:'2026002',name:'王小明',email:'wang@test.com',bday:'19900101',ref:'',dN:'王小明',dE:'wang@test.com',dB:'1990-01-01',dI:'M002',dR:'',regDate:'20250116',statusRaw:'正常'},
+    {id:'M003',cardID:'2026003',name:'王小明',email:'wang2@test.com',bday:'19900101',ref:'',dN:'王小明',dE:'wang2@test.com',dB:'1990-01-01',dI:'M003',dR:'',regDate:'20250310',statusRaw:'停權'},
+    {id:'M004',cardID:'2026004',name:'李大華',email:'wang@test.com',bday:'19850505',ref:'2026004',dN:'李大華',dE:'wang@test.com',dB:'1985-05-05',dI:'M004',dR:'2026004',regDate:'20241220',statusRaw:'無效'},
+    {id:'M005',cardID:'2026005',name:'陳美麗',email:'chen@test.com',bday:'19920315',ref:'2026006',dN:'陳美麗',dE:'chen@test.com',dB:'1992-03-15',dI:'M005',dR:'2026006',regDate:'20250601',statusRaw:'正常'},
+    {id:'M006',cardID:'2026006',name:'陳美麗',email:'chen2@test.com',bday:'19921120',ref:'',dN:'陳美麗',dE:'chen2@test.com',dB:'1992-11-20',dI:'M006',dR:'',regDate:'20250602',statusRaw:'正常'},
+    {id:'M007',cardID:'2026007',name:'張三',email:'zhang@test.com',bday:'19880707',ref:'2026005',dN:'張三',dE:'zhang@test.com',dB:'1988-07-07',dI:'M007',dR:'2026005',regDate:'20250115',statusRaw:'停權'},
+    {id:'M008',cardID:'2026008',name:'張四',email:'zhang@test.com',bday:'19880707',ref:'',dN:'張四',dE:'zhang@test.com',dB:'1988-07-07',dI:'M008',dR:'',regDate:'20250116',statusRaw:'正常'},
+    {id:'M009',cardID:'2026009',name:'林花花',email:'lin@test.com',bday:'19950101',ref:'',dN:'林花花',dE:'lin@test.com',dB:'1995-01-01',dI:'M009',dR:'',regDate:'20240801',statusRaw:'正常'},
+    {id:'M010',cardID:'2026010',name:'林花花',email:'lin99@test.com',bday:'20001210',ref:'2026009',dN:'林花花',dE:'lin99@test.com',dB:'2000-12-10',dI:'M010',dR:'2026009',regDate:'20240802',statusRaw:'無效'},
+  ];
+  members=raw.map(m=>({...m,statusCat:normStatus(m.statusRaw),dReg:m.regDate.replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3'),dStatus:m.statusRaw}));
+  allMembers=members.slice();
+  document.getElementById('filterCard').style.display='';
+  refreshFilterUI();
+  applyFilters();
+  document.getElementById('stepsWrap').style.display='none';
+  document.getElementById('progBar').style.display='none';
+  detect();
+}
+
+function refreshFilterUI(){
+  const c={normal:0,suspended:0,invalid:0,other:0};
+  allMembers.forEach(m=>{c[m.statusCat]=(c[m.statusCat]||0)+1;});
+  document.getElementById('cntNormal').textContent='('+c.normal+')';
+  document.getElementById('cntSuspended').textContent='('+c.suspended+')';
+  document.getElementById('cntInvalid').textContent='('+c.invalid+')';
+  document.getElementById('cntOther').textContent='('+c.other+')';
+}
+
+function applyFilters(){
+  const start=document.getElementById('filterDateStart').value.replace(/-/g,'');
+  const end=document.getElementById('filterDateEnd').value.replace(/-/g,'');
+  const want={
+    normal:document.getElementById('fsNormal').checked,
+    suspended:document.getElementById('fsSuspended').checked,
+    invalid:document.getElementById('fsInvalid').checked,
+    other:document.getElementById('fsOther').checked
+  };
+  members=allMembers.filter(m=>{
+    if(start&&(!m.regDate||m.regDate<start))return false;
+    if(end&&(!m.regDate||m.regDate>end))return false;
+    return want[m.statusCat];
+  });
+  document.getElementById('filterSummary').textContent=`已套用篩選：共 ${members.length} / ${allMembers.length} 筆`;
+}
+
+function onFilterChange(){
+  applyFilters();
+  if(allMembers.length)detect();
+}
+
+function clearDateFilter(){
+  document.getElementById('filterDateStart').value='';
+  document.getElementById('filterDateEnd').value='';
+  onFilterChange();
+}
+
+function detect(){
+  // 建立 CardID → member 的對照表（推薦人用 CardID 對應）
+  const byId={},byCard={};
+  members.forEach(m=>{byId[m.id]=m;if(m.cardID)byCard[m.cardID]=m;});
+  results=[];
+  for(const rule of RULES){
+    if(!on.has(rule.id))continue;
+    const groups=[];
+    if(rule.id==='r7'){
+      // 推薦人 CardID 等於自己的 CardID
+      members.forEach(m=>{if(m.ref&&m.cardID&&m.ref===m.cardID)groups.push({members:[m],note:'推薦人即本人'});});
+    }else if(rule.id==='r8'){
+      const seen=new Set();
+      members.forEach(m=>{
+        if(!m.ref)return;
+        const rm=byCard[m.ref]||byId[m.ref];
+        if(rm&&rm.name===m.name&&rm.id!==m.id){
+          const k=[m.id,rm.id].sort().join('|');
+          if(!seen.has(k)){seen.add(k);groups.push({members:[m,rm],note:'推薦人姓名相同'});}
+        }
+      });
+    }else if(rule.id==='r9'){
+      const seen=new Set();
+      members.forEach(m=>{
+        if(!m.ref||!m.email)return;
+        const rm=byCard[m.ref]||byId[m.ref];
+        if(rm&&rm.email===m.email&&rm.id!==m.id){
+          const k=[m.id,rm.id].sort().join('|');
+          if(!seen.has(k)){seen.add(k);groups.push({members:[m,rm],note:'推薦人 Email 相同'});}
+        }
+      });
+    }else if(rule.id==='r10'){
+      const seen=new Set();
+      members.forEach(m=>{
+        if(!m.ref||!m.bday)return;
+        const rm=byCard[m.ref]||byId[m.ref];
+        if(rm&&rm.bday&&rm.bday===m.bday&&rm.id!==m.id){
+          const k=[m.id,rm.id].sort().join('|');
+          if(!seen.has(k)){seen.add(k);groups.push({members:[m,rm],note:'推薦人生日相同'});}
+        }
+      });
+    }else{
+      const keys=rule.keys,gmap={};
+      members.forEach(m=>{
+        const parts=[];
+        if(keys.includes('name'))parts.push(m.name);
+        if(keys.includes('birthday'))parts.push(m.bday);
+        if(keys.includes('email'))parts.push(m.email);
+        if(parts.some(p=>!p))return;
+        const k=parts.join('||');
+        (gmap[k]=gmap[k]||[]).push(m);
+      });
+      Object.values(gmap).forEach(g=>{
+        if(g.length<2)return;
+        if(rule.id==='r2'&&new Set(g.map(m=>m.email)).size<2)return;
+        if(rule.id==='r3'&&new Set(g.filter(m=>m.bday).map(m=>m.bday)).size<2)return;
+        if(rule.id==='r4'&&new Set(g.map(m=>m.name)).size<2)return;
+        if(rule.id==='r5'&&(new Set(g.map(m=>m.name)).size<2||new Set(g.filter(m=>m.bday).map(m=>m.bday)).size<2))return;
+        if(rule.id==='r6'&&(new Set(g.map(m=>m.email)).size<2||new Set(g.filter(m=>m.bday).map(m=>m.bday)).size<2))return;
+        groups.push({members:g,note:null});
+      });
+    }
+    if(groups.length)results.push({rule,groups});
+  }
+  renderResults();
+}
+
+function tags(keys){
+  const t=[];
+  if(keys.includes('name'))t.push('<span class="mtag t-n">姓名</span>');
+  if(keys.includes('birthday'))t.push('<span class="mtag t-b">生日</span>');
+  if(keys.includes('email'))t.push('<span class="mtag t-e">Email</span>');
+  if(keys.some(k=>k.startsWith('ref')||k==='self_ref'))t.push('<span class="mtag t-r">推薦人</span>');
+  return t.join('');
+}
+
+function renderResults(){
+  const totG=results.reduce((a,r)=>a+r.groups.length,0);
+  const totM=new Set(results.flatMap(r=>r.groups.flatMap(g=>g.members.map(m=>m.id)))).size;
+  const refC=results.filter(r=>r.rule.sev==='ref').reduce((a,r)=>a+r.groups.length,0);
+  document.getElementById('resultSection').style.display='';
+  document.getElementById('metricsGrid').innerHTML=`
+    <div class="metric"><div class="mlabel">總會員數</div><div class="mval">${members.length.toLocaleString()}</div></div>
+    <div class="metric"><div class="mlabel">問題組數</div><div class="mval ${totG?'red':''}">${totG}</div></div>
+    <div class="metric"><div class="mlabel">涉及人數</div><div class="mval ${totM?'amb':''}">${totM}</div></div>
+    <div class="metric"><div class="mlabel">推薦異常</div><div class="mval ${refC?'blu':''}">${refC}</div></div>`;
+  const sevs=['all','high','med','low','ref'],lbls={all:'全部',high:'高風險',med:'中風險',low:'低風險',ref:'推薦異常'};
+  const cnts={all:totG};sevs.slice(1).forEach(s=>cnts[s]=results.filter(r=>r.rule.sev===s).reduce((a,r)=>a+r.groups.length,0));
+  document.getElementById('filterTabs').innerHTML=sevs.map(s=>`<div class="tab ${filter===s?'on':''}" onclick="setF('${s}')">${lbls[s]} ${cnts[s]}</div>`).join('');
+  renderGroups();
+}
+function setF(f){filter=f;renderResults();}
+
+function renderGroups(){
+  const box=document.getElementById('resultsContainer');
+  const list=filter==='all'?results:results.filter(r=>r.rule.sev===filter);
+  if(!list.length){box.innerHTML='<div class="empty"><i class="ti ti-circle-check" aria-hidden="true" style="font-size:28px;display:block;margin-bottom:8px;opacity:.4"></i>此分類無異常</div>';return;}
+  box.innerHTML=list.map((res,ri)=>res.groups.map((grp,gi)=>{
+    const gid=`g${ri}_${gi}`;
+    return`<div class="rgroup">
+      <div class="rg-hdr" onclick="tog('${gid}')">
+        <div class="sdot s-${res.rule.sev}"></div>
+        <div class="rg-title">${res.rule.label}</div>
+        <div class="rg-cnt">${grp.members.length} 位${grp.note?' · '+grp.note:''}</div>
+        <i class="ti ti-chevron-down chev open" id="cv_${gid}" aria-hidden="true"></i>
+      </div>
+      <div id="${gid}" class="rg-body">
+        <table class="mt">
+          <thead><tr><th style="width:70px">mid</th><th style="width:100px">CardID</th><th style="width:80px">姓名</th><th style="width:190px">Email</th><th style="width:100px">生日</th><th style="width:60px">狀態</th><th style="width:110px">加入日期</th><th style="width:100px">推薦人CardID</th><th style="width:90px">比對</th><th style="width:70px">操作</th></tr></thead>
+          <tbody>${grp.members.map(m=>{
+            const editUrl=buildEditUrl(m);
+            return`<tr>
+            <td title="${m.dI}">${m.dI}</td>
+            <td title="${m.cardID}">${m.cardID||'—'}</td>
+            <td title="${m.dN}">${m.dN}</td>
+            <td class="wrap" title="${m.dE}">${m.dE||'—'}</td>
+            <td class="wrap">${m.dB||'—'}</td>
+            <td>${m.dStatus||'—'}</td>
+            <td class="wrap">${m.dReg||'—'}</td>
+            <td title="${m.dR}">${m.dR||'—'}</td>
+            <td>${tags(res.rule.keys)}</td>
+            <td>${editUrl?`<a href="${editUrl}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none">編輯 ↗</a>`:'—'}</td>
+          </tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>`;
+  }).join('')).join('');
+}
+
+function tog(id){
+  const el=document.getElementById(id),cv=document.getElementById('cv_'+id);
+  const h=el.style.display==='none';el.style.display=h?'':'none';cv.classList.toggle('open',h);
+}
+
+function exportCSV(){
+  if(!results.length)return;
+  const list=filter==='all'?results:results.filter(r=>r.rule.sev===filter);
+  const rows=[['規則','嚴重程度','mid','CardID','姓名','Email','生日','狀態','加入日期','推薦人CardID']];
+  list.forEach(res=>res.groups.forEach(grp=>{
+    grp.members.forEach(m=>rows.push([`"${res.rule.label}"`,res.rule.sev,m.dI,m.cardID,`"${m.dN}"`,m.dE,m.dB,m.dStatus,m.dReg,m.dR]));
+    rows.push([]);
+  }));
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv;charset=utf-8;'}));
+  a.download=`重複會員_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+</script>
